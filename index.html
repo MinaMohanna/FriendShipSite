@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یک سؤال مهم ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe0ed, #f8b4d9);
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 430px;
+            padding: 45px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px #d65b9630;
+        }
+
+        h1 {
+            color: #e84393;
+            font-size: 25px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            height: 110px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yes {
+            background: #ff69a6;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        #no {
+            background: #eeeeee;
+            color: #555;
+            z-index: 3;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        .result {
+            display: none;
+            background: linear-gradient(135deg, #ffb6d5, #ff69a6);
+            position: fixed;
+            inset: 0;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+            z-index: 10;
+            animation: appear 0.5s ease;
+        }
+
+        .result h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .result p {
+            font-size: 22px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="main">
+        <h1>با مه دوست میشی؟ ❤️</h1>
+
+        <div class="buttons" id="playground">
+
+            <button id="yes">بله 😍</button>
+
+            <button id="no">نخیر 🙄</button>
+
+        </div>
+    </div>
+
+    <div class="result" id="result">
+        <h1>حیف شد 🤣🎉</h1>
+        <p>یه فرصت طلایی رو از دست دادی! 😂</p>
+    </div>
+
+    <script>
+
+        const yes = document.getElementById("yes");
+        const no = document.getElementById("no");
+        const playground = document.getElementById("playground");
+        const result = document.getElementById("result");
+
+        function escapeButton() {
+
+            const area = playground.getBoundingClientRect();
+            const btn = yes.getBoundingClientRect();
+
+            const maxX = area.width - btn.width;
+            const maxY = area.height - btn.height;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            yes.style.position = "absolute";
+            yes.style.left = randomX + "px";
+            yes.style.top = randomY + "px";
+        }
+
+        yes.addEventListener("pointerenter", escapeButton);
+
+        yes.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "touch") {
+                event.preventDefault();
+                escapeButton();
+            }
+        });
+
+        no.addEventListener("click", () => {
+            document.getElementById("main").style.display = "none";
+            result.style.display = "flex";
+        });
+
+    </script>
+
+</body>
+</html>
